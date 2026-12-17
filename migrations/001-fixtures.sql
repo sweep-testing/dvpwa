@@ -7,10 +7,13 @@ INSERT INTO users (
   is_admin
 )
 VALUES
-  ('Super', NULL, 'Admin', 'superadmin', md5('superadmin'), TRUE),
-  ('John', 'William', 'Doe', 'j.doe', md5('password'), FALSE),
-  ('Stephen', NULL, 'King', 's.king', md5('password'), FALSE),
-  ('Peter', NULL, 'Parker', 'p.parker', md5('spidey'), FALSE);
+  ('Super', NULL, 'Admin', 'superadmin', md5(gen_random_uuid()::text), TRUE),
+  ('John', 'William', 'Doe', 'j.doe', md5(gen_random_uuid()::text), FALSE),
+  ('Stephen', NULL, 'King', 's.king', md5(gen_random_uuid()::text), FALSE),
+  ('Peter', NULL, 'Parker', 'p.parker', md5(gen_random_uuid()::text), FALSE);
+-- No well-known passwords are shipped. Every account above gets a random,
+-- unguessable hash; the operator must set a real password before use, e.g.:
+--   UPDATE users SET pwd_hash = md5('<chosen password>') WHERE username = 'superadmin';
 
 INSERT INTO students (name) VALUES
   ('Chuck'), ('James'), ('Thor'), ('Clint'),
