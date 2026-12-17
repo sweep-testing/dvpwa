@@ -49,6 +49,7 @@ async def index(request: Request):
 
 
 @template('students.jinja2')
+@authorize()
 async def students(request: Request):
     app: Application = request.app
     if request.method == 'POST':
@@ -61,6 +62,7 @@ async def students(request: Request):
 
 
 @template('student.jinja2')
+@authorize()
 async def student(request: Request):
     app: Application = request.app
     student_id = int(request.match_info['id'])
